@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-    <Product Id="*" 
-             Name="Background Music Player" 
-             Language="1033" 
-             Version="1.0.0.0" 
-             Manufacturer="Doodlyyousuf" 
+    <Product Id="*"
+             Name="Background Music Player"
+             Language="1033"
+             Version="1.1.0.0"
+             Manufacturer="Doodlyyousuf"
              UpgradeCode="81da60b7-62ef-428f-b63c-3c0e16d1b3cc">
-        
-        <Package InstallerVersion="200" 
-                 Compressed="yes" 
+
+        <Package InstallerVersion="200"
+                 Compressed="yes"
                  InstallScope="perMachine" />
 
         <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
         <MediaTemplate EmbedCab="yes" />
 
         <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
-        <Property Id="RUNATSTARTUP" Value="0" />
 
         <Feature Id="ProductFeature" Title="BackgroundMusicPlayer" Level="1">
             <ComponentRef Id="MainExe" />
             <ComponentRef Id="SoundsComponent" />
             <ComponentRef Id="AppShortcut" />
-            <ComponentRef Id="StartupRegistry" />
         </Feature>
 
         <Directory Id="TARGETDIR" Name="SourceDir">
@@ -29,12 +27,6 @@
                 <Directory Id="INSTALLFOLDER" Name="BackgroundMusicPlayer">
                     <Component Id="MainExe" Guid="A1B2C3D4-E5F6-47A8-9B0C-1D2E3F4A5B6C">
                         <File Id="ApplicationExecutable" Source="dist\main.exe" KeyPath="yes" />
-                        <File Id="IconFile" Source="dist\icon.png" />
-                        <CreateFolder />
-                    </Component>
-                    <Component Id="StartupRegistry" Guid="B2C3D4E5-F6A7-48B9-0C1D-2E3F4A5B6C7D">
-                        <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="BackgroundMusicPlayer" Type="string" Value="[INSTALLFOLDER]main.exe" Action="write" />
-                        <Condition>RUNATSTARTUP=1</Condition>
                     </Component>
                     <Directory Id="SoundsFolder" Name="sounds">
                         <Component Id="SoundsComponent" Guid="C3D4E5F6-A7B8-49C0-1D2E-3F4A5B6C7D8E">
@@ -48,11 +40,11 @@
                 <Directory Id="AppShortcutDir" Name="Background Music Player">
                     <Component Id="AppShortcut" Guid="D4E5F6A7-B8C9-40D1-2E3F-4A5B6C7D8E9F">
                         <Shortcut Id="StartMenuShortcut"
-                                 Name="Background Music Player"
-                                 Description="Background Music Player"
-                                 Target="[INSTALLFOLDER]main.exe"
-                                 WorkingDirectory="INSTALLFOLDER"
-                                 Icon="IconFile" />
+                                  Name="Background Music Player"
+                                  Description="Background Music Player"
+                                  Target="[INSTALLFOLDER]main.exe"
+                                  WorkingDirectory="INSTALLFOLDER"
+                                  Icon="AppIcon.exe" />
                         <RemoveFolder Id="RemoveShortcutDir" On="uninstall" />
                         <RegistryValue Root="HKCU" Key="Software\BackgroundMusicPlayer" Name="installed" Type="integer" Value="1" KeyPath="yes" />
                     </Component>
@@ -63,21 +55,7 @@
         <UIRef Id="WixUI_InstallDir" />
         <UIRef Id="WixUI_ErrorProgressText" />
 
-        <Property Id="ARPPRODUCTICON" Value="IconFile" />
-
-        <Icon Id="IconFile" SourceFile="dist\icon.png" />
-
-        <CustomAction Id="SetSoundsFolderHidden" Directory="SoundsFolder" ExeCommand="attrib +h [SOUNDSFOLDER]" Execute="deferred" Return="ignore"/>
-        <InstallExecuteSequence>
-            <Custom Action="SetSoundsFolderHidden" After="InstallFiles">NOT REMOVE</Custom>
-        </InstallExecuteSequence>
-
-        <UI>
-            <DialogRef Id="InstallDirDlg" />
-            <Publish Dialog="InstallDirDlg" Control="Next" Event="DoAction" Value="SetRunAtStartupProperty">1</Publish>
-        </UI>
-        <CustomAction Id="SetRunAtStartupProperty" Property="RUNATSTARTUP" Value="[RUNATSTARTUP]" />
-        <WixVariable Id="WixUIBannerBmp" Value="dist\icon.png" />
-        <WixVariable Id="WixUIDialogBmp" Value="dist\icon.png" />
+        <Icon Id="AppIcon.exe" SourceFile="dist\main.exe" />
+        <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
     </Product>
-</Wix> 
+</Wix>
